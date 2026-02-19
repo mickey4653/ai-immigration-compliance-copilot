@@ -3,21 +3,23 @@
     "target": "ES2020",
     "module": "commonjs",
     "lib": ["ES2020"],
-    "outDir": ".",
-    "rootDir": ".",
+    "skipLibCheck": true,
     "strict": false,
     "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
     "resolveJsonModule": true,
-    "moduleResolution": "node"
+    "declaration": false,
+    "outDir": "./",
+    "rootDir": "./",
+    "types": ["node"]
   },
   "include": [
-    "*.ts"
+    "dynamodb-client.ts",
+    "handler-with-dynamodb.ts"
   ],
   "exclude": [
     "node_modules",
-    "**/*.spec.ts",
-    "**/*.test.ts"
+    "**/*.js",
+    "*.js"
   ]
 }

@@ -1,4 +1,4 @@
-import { TimelineInput, TimelineResponse } from "./types";
+import { TimelineInput, TimelineResponse, ValidationError } from "./types";
 import { validateInput } from "./validator";
 import { calculateTimeline, assessStatus, analyzeUnemployment } from "./calculator";
 import { formatOutput } from "./formatter";
@@ -14,9 +14,10 @@ export function generateTimeline(input: TimelineInput): TimelineResponse {
   const validationResult = validateInput(input);
   
   if (!validationResult.valid) {
+    const errorResult = validationResult as { valid: false; errors: ValidationError[] };
     return {
       success: false,
-      errors: validationResult.errors
+      errors: errorResult.errors
     };
   }
 

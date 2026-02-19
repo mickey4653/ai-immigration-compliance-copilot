@@ -39,7 +39,8 @@ export function calculateSimulation(
     const scenarioResponse = analyzeScenarios(timelineInput);
 
     if (!scenarioResponse.success) {
-      return { errors: scenarioResponse.errors };
+      const errorResponse = scenarioResponse as { success: false; errors: ValidationError[] };
+      return { errors: errorResponse.errors };
     }
 
     const primaryScenario = extractPrimaryScenario(
@@ -59,14 +60,16 @@ export function calculateSimulation(
   const timelineResponse = generateTimeline(timelineInput);
 
   if (!timelineResponse.success) {
-    return { errors: timelineResponse.errors };
+    const errorResponse = timelineResponse as { success: false; errors: ValidationError[] };
+    return { errors: errorResponse.errors };
   }
 
   // Step 5: Call Scenario Analyzer
   const scenarioResponse = analyzeScenarios(timelineInput);
 
   if (!scenarioResponse.success) {
-    return { errors: scenarioResponse.errors };
+    const errorResponse = scenarioResponse as { success: false; errors: ValidationError[] };
+    return { errors: errorResponse.errors };
   }
 
   // Step 6: Extract primary scenario and risk level

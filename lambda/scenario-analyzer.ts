@@ -16,7 +16,8 @@ import {
   Timeline,
   Status,
   UnemploymentAnalysis,
-  TimelineOutput
+  TimelineOutput,
+  ValidationError
 } from "./scenario-types";
 
 /**
@@ -40,9 +41,10 @@ export function analyzeScenarios(input: ScenarioAnalysisInput): ScenarioAnalysis
 
   // Step 2: Handle validation errors
   if (!timelineResponse.success) {
+    const errorResponse = timelineResponse as { success: false; errors: ValidationError[] };
     return {
       success: false,
-      errors: timelineResponse.errors
+      errors: errorResponse.errors
     };
   }
 
