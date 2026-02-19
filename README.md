@@ -143,8 +143,8 @@ npm run dev:simulator
 - **Backend**: Runs on AWS Lambda, exposed through API Gateway
 
 ### Links
-- 🌐 **Live Demo**: [Live Website](http://ai-immigration-copilot-demo-2026.s3-website-us-east-1.amazonaws.com/index.html)
-- 📝 **AWS Builder Center Article**: [My Build Article](https://builder.aws.com/content/39oMe5UBwGbHEo5eV9gfjO3RQQi/aideas-ai-immigration-compliance-copilot)
+- 🌐 **Live Demo**: [ai-immigration-copilot-demo](http://ai-immigration-copilot-demo-2026.s3-website-us-east-1.amazonaws.com/index.html)
+- 📝 **AWS Builder Center Article**: [AI Immigration Compliance Copilot Build Article](https://builder.aws.com/content/39oMe5UBwGbHEo5eV9gfjO3RQQi/aideas-ai-immigration-compliance-copilot)
 
 ---
 
@@ -210,7 +210,7 @@ MIT License - See [LICENSE](LICENSE) file for details
 
 ## 👤 Author
 
-**[Michael Ilerioluwa Adeniyi]**
+**Michael Ilerioluwa Adeniyi**
 - GitHub: [@mickey4653](https://github.com/mickey4653)
 - LinkedIn: [michaeliadeniyi](https://linkedin.com/in/michaeliadeniyi)
 
