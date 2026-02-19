@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>OPT Scenario Simulator</title>
+  <link rel="stylesheet" href="simulator-styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎓 OPT Scenario Simulator</h1>
+      <p class="subtitle">Interactive tool to explore "what if" scenarios for F-1 OPT and STEM OPT compliance</p>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">📅 Back to Timeline Generator</a>
+      </nav>
+    </header>
+
+    <!-- Baseline Setup (shown initially) -->
+    <div id="baseline-setup" class="card">
+      <h2>Enter Your Baseline Information</h2>
+      <p>Start by entering your current OPT situation. You can then adjust parameters to explore different scenarios.</p>
+      
+      <form id="baseline-form">
+        <div class="form-group">
+          <label for="baseline-visa-type">Visa Type</label>
+          <select id="baseline-visa-type" required>
+            <option value="F-1 OPT">F-1 OPT (12 months)</option>
+            <option value="STEM OPT">STEM OPT (36 months)</option>
+          </select>
+          <small>Select your OPT type</small>
+        </div>
+
+        <div class="form-group">
+          <label for="baseline-opt-start">OPT Start Date</label>
+          <input type="date" id="baseline-opt-start" required>
+          <small>The date your OPT authorization begins (from your EAD card)</small>
+        </div>
+
+        <div class="form-group">
+          <label for="baseline-current-date">Current Date</label>
+          <input type="date" id="baseline-current-date" required>
+          <small>Today's date (or the date you want to simulate)</small>
+        </div>
+
+        <div class="form-group">
+          <label for="baseline-unemployment">Unemployment Days Used</label>
+          <input type="number" id="baseline-unemployment" min="0" value="0" required>
+          <small>Number of days you've been unemployed during OPT</small>
+        </div>
+
+        <button type="submit" class="btn-primary">Start Simulation</button>
+      </form>
+    </div>
+
+    <!-- Simulator Interface (shown after baseline setup) -->
+    <div id="simulator-interface" style="display: none;">
+      <!-- Parameter Controls -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Adjust Parameters</h2>
+          <button id="reset-baseline" class="btn-secondary">Reset to Baseline</button>
+        </div>
+
+        <div class="parameters-grid">
+          <div class="form-group">
+            <label for="sim-visa-type">Visa Type</label>
+            <select id="sim-visa-type">
+              <option value="F-1 OPT">F-1 OPT (12 months)</option>
+              <option value="STEM OPT">STEM OPT (36 months)</option>
+            </select>
+            <small>Select F-1 OPT (12 months) or STEM OPT (36 months)</small>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-opt-start">OPT Start Date</label>
+            <input type="date" id="sim-opt-start">
+            <small>The date your OPT authorization begins</small>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-current-date">Current Date</label>
+            <input type="date" id="sim-current-date">
+            <small>The date to simulate (adjust to see timeline progression)</small>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-unemployment">Unemployment Days Used</label>
+            <input type="number" id="sim-unemployment" min="0">
+            <small>Number of days unemployed (90 day limit for F-1, 150 for STEM)</small>
+            <div id="unemployment-warning" class="warning" style="display: none;"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-job-loss">Job Loss Date (Optional)</label>
+            <input type="date" id="sim-job-loss">
+            <small>Simulate losing your job on this date to see impact</small>
+            <div id="job-loss-error" class="error" style="display: none;"></div>
+          </div>
+        </div>
+
+        <div id="validation-errors" class="error" style="display: none;"></div>
+      </div>
+
+      <!-- Results Display -->
+      <div class="results-grid">
+        <!-- Timeline Summary -->
+        <div class="card">
+          <h3>📅 Timeline Summary</h3>
+          <div id="timeline-summary" class="result-content">
+            <div class="loading">Calculating...</div>
+          </div>
+        </div>
+
+        <!-- Current Status -->
+        <div class="card">
+          <h3>📊 Current Status</h3>
+          <div id="current-status" class="result-content">
+            <div class="loading">Calculating...</div>
+          </div>
+        </div>
+
+        <!-- Risk Indicator -->
+        <div class="card">
+          <h3>⚠️ Risk Level</h3>
+          <div id="risk-indicator" class="result-content">
+            <div class="loading">Calculating...</div>
+          </div>
+        </div>
+
+        <!-- Unemployment Status -->
+        <div class="card">
+          <h3>💼 Unemployment Status</h3>
+          <div id="unemployment-status" class="result-content">
+            <div class="loading">Calculating...</div>
+          </div>
+        </div>
+
+        <!-- Recommended Actions -->
+        <div class="card full-width">
+          <h3>✅ Recommended Actions</h3>
+          <div id="recommended-actions" class="result-content">
+            <div class="loading">Calculating...</div>
+          </div>
+        </div>
+
+        <!-- Disclaimers -->
+        <div class="card full-width disclaimer-card">
+          <h3>⚖️ Important Disclaimers</h3>
+          <div id="disclaimers" class="result-content">
+            <p>📚 <strong>EDUCATIONAL INFORMATION ONLY:</strong> This simulator is for educational purposes and does not constitute legal advice.</p>
+            <p>👤 <strong>CONSULT PROFESSIONALS:</strong> Always consult with your Designated School Official (DSO) or a qualified immigration attorney for guidance on your specific situation.</p>
+            <p>🔄 <strong>SIMULATION ONLY:</strong> The scenarios shown are hypothetical projections based on the parameters you adjust. Actual outcomes depend on individual circumstances and official determinations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="simulator.js?v=5"></script>
+</body>
+</html>

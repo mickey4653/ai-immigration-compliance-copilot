@@ -1,0 +1,33 @@
+{
+  "name": "timeline-generator",
+  "version": "1.0.0",
+  "description": "Educational timeline generator for F-1 OPT and STEM OPT compliance",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "demo": "ts-node src/demo.ts",
+    "demo:scenarios": "ts-node src/scenario-demo.ts",
+    "test:scenarios": "ts-node src/test-scenario.ts",
+    "test:simulator": "ts-node src/test-simulator.ts",
+    "test:job-loss": "ts-node src/test-job-loss.ts",
+    "build:web": "tsc && esbuild public/app.ts --bundle --outfile=public/app.js --format=esm",
+    "build:simulator": "tsc && esbuild public/simulator.ts --bundle --outfile=public/simulator.js --format=iife",
+    "dev": "npm run build:web && npx serve public",
+    "dev:simulator": "npm run build:simulator && npx serve public -l 3000",
+    "serve": "npx serve public -l 3000"
+  },
+  "keywords": ["opt", "stem", "immigration", "timeline"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.19.0",
+    "serve": "^14.2.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "date-fns": "^3.0.0"
+  }
+}

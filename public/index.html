@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPT Timeline Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎓 OPT Timeline Generator</h1>
+      <p class="subtitle">Educational tool for F-1 OPT and STEM OPT compliance tracking</p>
+      <nav class="header-nav">
+        <a href="simulator.html" class="nav-link">🔮 Try the Scenario Simulator</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Input Section -->
+      <section class="input-section">
+        <h2>📝 Enter Your Information</h2>
+        
+        <form id="timeline-form">
+          <div class="form-group">
+            <label for="visa-type">Visa Type</label>
+            <select id="visa-type" required>
+              <option value="">Select visa type...</option>
+              <option value="F-1 OPT">F-1 OPT (12 months)</option>
+              <option value="STEM OPT">STEM OPT (36 months)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="opt-start-date">OPT Start Date</label>
+            <input type="text" id="opt-start-date" placeholder="YYYY-MM-DD" required>
+          </div>
+
+          <div class="form-group">
+            <label for="current-date">Current Date</label>
+            <input type="text" id="current-date" placeholder="YYYY-MM-DD" required>
+          </div>
+
+          <div class="form-group">
+            <label for="unemployment-days">Unemployment Days Used</label>
+            <input type="number" id="unemployment-days" min="0" placeholder="0" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Generate Timeline</button>
+        </form>
+
+        <!-- Demo Scenarios -->
+        <div class="demo-section">
+          <h3>🎬 Quick Demo Scenarios</h3>
+          <div class="demo-buttons">
+            <button class="btn btn-demo" data-scenario="active-f1">Active F-1 OPT</button>
+            <button class="btn btn-demo" data-scenario="stem-risk">STEM OPT (Risk)</button>
+            <button class="btn btn-demo" data-scenario="grace-period">Grace Period</button>
+            <button class="btn btn-demo" data-scenario="pre-opt">Pre-OPT</button>
+            <button class="btn btn-demo" data-scenario="invalid">Invalid Input</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Output Section -->
+      <section class="output-section" id="output-section" style="display: none;">
+        <h2>📊 Your Timeline</h2>
+        
+        <div id="output-content">
+          <!-- Timeline Summary -->
+          <div class="output-card">
+            <h3>📅 Timeline Summary</h3>
+            <div id="timeline-summary" class="output-text"></div>
+          </div>
+
+          <!-- Current Status -->
+          <div class="output-card">
+            <h3>📍 Current Status</h3>
+            <div id="current-status" class="output-text"></div>
+          </div>
+
+          <!-- Unemployment Status -->
+          <div class="output-card">
+            <h3>💼 Unemployment Status</h3>
+            <div id="unemployment-status" class="output-text"></div>
+          </div>
+
+          <!-- Risk Indicators -->
+          <div class="output-card risk-card" id="risk-card" style="display: none;">
+            <h3>⚠️ Risk Indicators</h3>
+            <div id="risk-indicators" class="output-text"></div>
+          </div>
+
+          <!-- Important Notes -->
+          <div class="output-card notes-card">
+            <h3>📚 Important Notes</h3>
+            <div id="important-notes" class="output-text"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scenario Analysis Section -->
+      <section class="scenario-section" id="scenario-section" style="display: none;">
+        <h2>🔮 Scenario Analysis</h2>
+        
+        <div id="scenario-content">
+          <!-- Current Situation -->
+          <div class="output-card scenario-situation-card">
+            <h3>📍 Your Current Situation</h3>
+            <div id="scenario-situation" class="output-text"></div>
+          </div>
+
+          <!-- Scenarios -->
+          <div id="scenarios-container"></div>
+
+          <!-- Disclaimers -->
+          <div class="output-card scenario-disclaimer-card">
+            <h3>⚠️ Important Disclaimers</h3>
+            <div id="scenario-disclaimers" class="output-text"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error Section -->
+      <section class="error-section" id="error-section" style="display: none;">
+        <h2>❌ Validation Errors</h2>
+        <div id="error-content" class="error-text"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>⚠️ This is educational information only and does not constitute legal advice.</p>
+      <p>Always consult with your DSO or immigration attorney for guidance.</p>
+    </footer>
+  </div>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
