@@ -4,6 +4,7 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.967.0",
     "@aws-sdk/lib-dynamodb": "^3.967.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.967.0",
     "date-fns": "^2.30.0"
   }
 }

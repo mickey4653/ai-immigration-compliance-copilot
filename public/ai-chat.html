@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Compliance Assistant - OPT Copilot</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .chat-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px 12px 0 0;
+      text-align: center;
+    }
+
+    .chat-header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.8rem;
+    }
+
+    .chat-header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .chat-box {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 1.5rem;
+      min-height: 400px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      border-radius: 8px;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      background: #f7fafc;
+      border-left: 4px solid #667eea;
+    }
+
+    .message.assistant {
+      background: #edf2f7;
+      border-left: 4px solid #48bb78;
+    }
+
+    .message.error {
+      background: #fff5f5;
+      border-left: 4px solid #f56565;
+    }
+
+    .message-label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .message.user .message-label {
+      color: #667eea;
+    }
+
+    .message.assistant .message-label {
+      color: #48bb78;
+    }
+
+    .message-content {
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .disclaimer {
+      background: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-radius: 6px;
+      padding: 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: #744210;
+    }
+
+    .input-container {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .input-container textarea {
+      flex: 1;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .input-container textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .input-container button {
+      padding: 0.75rem 1.5rem;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .input-container button:hover {
+      background: #5a67d8;
+    }
+
+    .input-container button:disabled {
+      background: #cbd5e0;
+      cursor: not-allowed;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 1rem;
+      color: #718096;
+    }
+
+    .loading::after {
+      content: '...';
+      animation: dots 1.5s steps(4, end) infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60%, 100% { content: '...'; }
+    }
+
+    .nav-links {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .nav-links a {
+      margin: 0 1rem;
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .example-questions {
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .example-questions h3 {
+      margin: 0 0 0.75rem 0;
+      font-size: 0.875rem;
+      color: #4a5568;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .example-btn {
+      display: inline-block;
+      margin: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .example-btn:hover {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <h1>🤖 AI Compliance Assistant</h1>
+      <p>Ask questions about F-1 OPT and STEM OPT compliance</p>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="example-questions">
+        <h3>Try asking:</h3>
+        <button class="example-btn" onclick="askExample('What happens if I lose my job?')">
+          What happens if I lose my job?
+        </button>
+        <button class="example-btn" onclick="askExample('How many unemployment days do I have?')">
+          How many unemployment days do I have?
+        </button>
+        <button class="example-btn" onclick="askExample('Can I work part-time on OPT?')">
+          Can I work part-time on OPT?
+        </button>
+        <button class="example-btn" onclick="askExample('What is STEM OPT extension?')">
+          What is STEM OPT extension?
+        </button>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <textarea 
+        id="questionInput" 
+        placeholder="Ask a question about OPT compliance..."
+        onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendQuestion();}"
+      ></textarea>
+      <button onclick="sendQuestion()" id="sendBtn">Send</button>
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">← Timeline Generator</a>
+      <a href="simulator.html">Scenario Simulator →</a>
+    </div>
+  </div>
+
+  <script src="ai-chat.js?v=1"></script>
+</body>
+</html>

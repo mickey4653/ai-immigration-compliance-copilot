@@ -1,7 +1,7 @@
 import { TimelineInput } from '../src/index';
 
 // API Configuration
-const API_URL = 'https://unp4f5f8v4.execute-api.us-east-1.amazonaws.com/prod'; // Replace with your actual API Gateway URL
+const API_URL = 'https://4gvdvzs1cd.execute-api.us-east-1.amazonaws.com/prod'; // Replace with your actual API Gateway URL
 
 // API Functions
 async function generateTimeline(input: TimelineInput) {
