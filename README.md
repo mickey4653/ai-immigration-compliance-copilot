@@ -15,7 +15,9 @@ Navigating OPT and STEM OPT compliance can be stressful and confusing. Missing k
 - 📅 **Timeline generation** for OPT/STEM OPT
 - ⚠️ **Compliance risk analysis** (Low / Medium / High)
 - 🔄 **Interactive scenario simulation** ("what if" experiments)
-- 📘 **Clear recommended actions** aligned with USCIS & DSO guidance
+- 🤖 **AI Chat Assistant** powered by Amazon Bedrock (Claude 3 Haiku)
+- � **Session persistence** via Amazon DynamoDB
+- �📘 **Clear recommended actions** aligned with USCIS & DSO guidance
 
 The system allows students to safely experiment with hypothetical changes (e.g., job loss, unemployment increases) and immediately see the impact on their immigration status.
 
@@ -39,8 +41,27 @@ This application follows a modern serverless AWS architecture:
 
 ### API Layer
 - **Amazon API Gateway (REST API)**
-  - Exposes Lambda via REST endpoints
-  - Handles CORS configuration
+  - 7 REST endpoints with CORS configuration:
+    - `POST /timeline` - Generate OPT timelines
+    - `POST /scenarios` - Analyze compliance scenarios
+    - `POST /simulator` - Run interactive simulations
+    - `GET /sessions/{sessionId}` - Retrieve saved sessions
+    - `POST /ai/explain` - AI risk explanations
+    - `POST /ai/chat` - What-if Q&A
+    - `POST /ai/assist` - General compliance questions
+
+### Data Persistence
+- **Amazon DynamoDB**
+  - Session storage with unique sessionId
+  - 30-day automatic TTL cleanup
+  - Stores timeline results, risk assessments, and user inputs
+
+### AI Layer
+- **Amazon Bedrock (Claude 3 Haiku)**
+  - Natural language explanations of risk assessments
+  - Conversational what-if Q&A
+  - Safety guardrails to prevent legal advice
+  - Educational disclaimers on all responses
 
 ### AI Workflow Support
 - **Kiro**
@@ -82,6 +103,17 @@ This application follows a modern serverless AWS architecture:
   - OPT start date
 - Triggers dynamic recalculation
 
+### 4️⃣ AI Chat Assistant
+- Conversational Q&A about OPT compliance
+- Context-aware responses based on user's situation
+- Safety guardrails prevent legal advice
+- Example questions for quick testing
+
+### 5️⃣ Session Persistence
+- Unique sessionId per calculation
+- 30-day storage in DynamoDB
+- Retrieve previous sessions anytime
+
 ---
 
 ## 🛠 Tech Stack
@@ -91,8 +123,10 @@ This application follows a modern serverless AWS architecture:
 | **Language** | TypeScript, Node.js |
 | **Build Tool** | esbuild |
 | **Frontend Hosting** | Amazon S3 Static Website |
-| **Backend** | AWS Lambda |
+| **Backend** | AWS Lambda (Node.js 20.x) |
 | **API** | Amazon API Gateway |
+| **Database** | Amazon DynamoDB |
+| **AI** | Amazon Bedrock (Claude 3 Haiku) |
 | **AI Orchestration** | Kiro |
 
 ---
@@ -155,14 +189,20 @@ npm run dev:simulator
 ├── public/              # Frontend files
 │   ├── index.html       # Timeline Generator page
 │   ├── simulator.html   # Scenario Simulator page
-│   ├── app.ts          # Timeline UI logic
-│   └── simulator.ts    # Simulator UI logic
-├── lambda/             # AWS Lambda backend
-│   ├── handler.js      # Lambda entry points
-│   ├── index.ts        # Timeline logic
+│   ├── ai-chat.html     # AI Chat Assistant page
+│   ├── app.ts           # Timeline UI logic
+│   ├── simulator.ts     # Simulator UI logic
+│   └── ai-chat.ts       # AI Chat UI logic
+├── lambda/              # AWS Lambda backend
+│   ├── handler.js       # Lambda entry points
+│   ├── index.ts         # Timeline logic
 │   ├── scenario-analyzer.ts
-│   └── simulator-engine.ts
-├── src/                # Shared TypeScript modules
+│   ├── simulator-engine.ts
+│   ├── dynamodb-client.ts   # DynamoDB session storage
+│   ├── handler-with-dynamodb.ts
+│   ├── bedrock-client.ts    # Bedrock AI integration
+│   └── ai-handler.ts        # AI Lambda handlers
+├── src/                 # Shared TypeScript modules
 │   ├── calculator.ts
 │   ├── risk-classifier.ts
 │   └── scenario-generator.ts
@@ -175,10 +215,9 @@ npm run dev:simulator
 
 Potential future extensions include:
 
-- **Amazon DynamoDB** for timeline persistence
-- **Amazon EventBridge** for compliance reminders
-- **Amazon Bedrock** for natural-language compliance explanations
-- **Amazon SNS/SES** for notification delivery
+- **Amazon EventBridge** for proactive compliance reminders (grace period alerts, OPT expiration warnings)
+- **Amazon SNS/SES** for email notification delivery
+- **Multi-turn AI conversations** with memory
 - **Multi-language support** for international students
 - **Mobile app** using AWS Amplify
 
