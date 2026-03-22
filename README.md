@@ -16,8 +16,8 @@ Navigating OPT and STEM OPT compliance can be stressful and confusing. Missing k
 - ⚠️ **Compliance risk analysis** (Low / Medium / High)
 - 🔄 **Interactive scenario simulation** ("what if" experiments)
 - 🤖 **AI Chat Assistant** powered by Amazon Bedrock (Claude 3 Haiku)
-- � **Session persistence** via Amazon DynamoDB
-- �📘 **Clear recommended actions** aligned with USCIS & DSO guidance
+- 🗂 **Session persistence** via Amazon DynamoDB
+- 📘 **Clear recommended actions** aligned with USCIS & DSO guidance
 
 The system allows students to safely experiment with hypothetical changes (e.g., job loss, unemployment increases) and immediately see the impact on their immigration status.
 
