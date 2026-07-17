@@ -287,6 +287,77 @@ footer p {
   animation: fadeIn 0.5s ease-out;
 }
 
+/* Progress Bars */
+.progress-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.progress-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.progress-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #667eea;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s ease-in-out;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  width: 0%;
+}
+
+.progress-bar.warning {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.progress-bar.danger {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.progress-footer {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #718096;
+}
+
+@media (max-width: 600px) {
+  .progress-section {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Scenario Analysis Styles */
 .scenario-section {
   margin-top: 40px;

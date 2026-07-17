@@ -17,6 +17,9 @@ Navigating OPT and STEM OPT compliance can be stressful and confusing. Missing k
 - 🔄 **Interactive scenario simulation** ("what if" experiments)
 - 🤖 **AI Chat Assistant** powered by Amazon Bedrock (Claude 3 Haiku)
 - 🗂 **Session persistence** via Amazon DynamoDB
+- 📊 **Progress bars** showing OPT period and unemployment day usage
+- 🔗 **Shareable URLs** to share scenarios with DSO or others
+- 💿 **localStorage** to remember your last inputs across visits
 - 📘 **Clear recommended actions** aligned with USCIS & DSO guidance
 
 The system allows students to safely experiment with hypothetical changes (e.g., job loss, unemployment increases) and immediately see the impact on their immigration status.
@@ -113,6 +116,11 @@ This application follows a modern serverless AWS architecture:
 - Unique sessionId per calculation
 - 30-day storage in DynamoDB
 - Retrieve previous sessions anytime
+
+### 6️⃣ UX Enhancements
+- **Progress bars** - Visual OPT period and unemployment day tracking with color coding
+- **localStorage** - Form inputs saved locally, auto-restored on return visits
+- **Shareable URLs** - Share scenario links with DSO or others, auto-loads on open
 
 ---
 
