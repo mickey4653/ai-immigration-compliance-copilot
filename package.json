@@ -13,6 +13,10 @@
     "test:job-loss": "ts-node src/test-job-loss.ts",
     "build:web": "tsc && esbuild public/app.ts --bundle --outfile=public/app.js --format=esm",
     "build:simulator": "tsc && esbuild public/simulator.ts --bundle --outfile=public/simulator.js --format=iife",
+    "build:ai-chat": "npx tsc public/ai-chat.ts --target ES2020 --module ESNext --skipLibCheck",
+    "build:frontend": "npm run build:web && npm run build:simulator && npm run build:ai-chat",
+    "deploy:frontend": "npm run build:frontend && aws s3 cp public/index.html s3://ai-immigration-copilot-demo-2026/index.html --content-type text/html && aws s3 cp public/simulator.html s3://ai-immigration-copilot-demo-2026/simulator.html --content-type text/html && aws s3 cp public/ai-chat.html s3://ai-immigration-copilot-demo-2026/ai-chat.html --content-type text/html && aws s3 cp public/app.js s3://ai-immigration-copilot-demo-2026/app.js --content-type application/javascript && aws s3 cp public/simulator.js s3://ai-immigration-copilot-demo-2026/simulator.js --content-type application/javascript && aws s3 cp public/ai-chat.js s3://ai-immigration-copilot-demo-2026/ai-chat.js --content-type application/javascript && aws s3 cp public/styles.css s3://ai-immigration-copilot-demo-2026/styles.css --content-type text/css && aws s3 cp public/simulator-styles.css s3://ai-immigration-copilot-demo-2026/simulator-styles.css --content-type text/css",
+    "deploy:sync": "npm run build:frontend && aws s3 sync public/ s3://ai-immigration-copilot-demo-2026/ --exclude \"*.ts\" --exclude \"*.map\"",
     "dev": "npm run build:web && npx serve public",
     "dev:simulator": "npm run build:simulator && npx serve public -l 3000",
     "serve": "npx serve public -l 3000"

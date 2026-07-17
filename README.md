@@ -136,6 +136,7 @@ This application follows a modern serverless AWS architecture:
 ### Prerequisites
 - Node.js 18+ and npm
 - TypeScript
+- AWS CLI (configured with IAM user credentials)
 
 ### Setup
 
@@ -149,25 +150,46 @@ npm install
 cd ..
 ```
 
-### Build
+### Build Frontend
 
 ```bash
-# Build timeline generator
-npm run build:web
+# Build all frontend files (Timeline + Simulator + AI Chat)
+npm run build:frontend
 
-# Build scenario simulator
-npm run build:simulator
+# Or build individually:
+npm run build:web          # Timeline Generator
+npm run build:simulator    # Scenario Simulator
+npm run build:ai-chat      # AI Chat Assistant
 ```
 
 ### Run Locally
 
 ```bash
-# Serve timeline generator
-npm run dev
-
-# Serve scenario simulator
-npm run dev:simulator
+# Serve all pages locally
+npm run serve
 ```
+
+Then open `http://localhost:3000` - API calls still hit AWS Lambda.
+
+### Deploy to AWS S3
+
+```bash
+# Build and deploy everything to S3 in one command
+npm run deploy:sync
+```
+
+This compiles all TypeScript and syncs the entire `public/` folder to S3.
+
+> **Note:** Requires AWS CLI configured with IAM credentials that have S3 access.
+> Run `aws configure` with your IAM user access keys before deploying.
+
+### Deploy Commands Reference
+
+| Command | What it does |
+|---------|-------------|
+| `npm run build:frontend` | Compile all TypeScript (no upload) |
+| `npm run deploy:sync` | Build + sync everything to S3 |
+| `npm run deploy:frontend` | Build + upload individual files to S3 |
 
 ---
 
